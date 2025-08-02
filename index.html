@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DMT Academia Thesis Presentation - Complete Masterpiece</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Raleway:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-dark: #0c0f1a;
+        --border-color: rgba(212, 175, 55, 0.4);
+        --text-main: #e0e6f0;
+        --text-bright: #ffffff;
+        --accent-gold: #d4af37;
+        --accent-teal: #2dd4bf;
+      }
+
+      body {
+        font-family: "Raleway", sans-serif;
+        background-color: var(--bg-dark);
+        color: var(--text-main);
+        overflow: hidden; /* Prevent scrollbars */
+        margin: 0;
+      }
+
+      #star-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background: radial-gradient(
+          ellipse at bottom,
+          #1b2735 0%,
+          #090a0f 100%
+        );
+      }
+
+      main {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .slide {
+        flex: 0 0 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        box-sizing: border-box;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .slide-content {
+        position: relative;
+        background: none; /* Remove direct background */
+        border: 1px solid var(--border-color);
+        border-radius: 1.5rem;
+        box-shadow: 0 0 70px rgba(212, 175, 55, 0.2);
+        width: 100%;
+        max-width: 1300px;
+        height: 90vh;
+        max-height: 800px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        padding-left: 2rem;
+        backdrop-filter: blur(16px);
+        z-index: 2;
+      }
+
+      /* Add a faint dark overlay using a pseudo-element */
+      .slide-content::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(12, 15, 26, 0.5); /* 60% dark overlay */
+        border-radius: 1.5rem;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* Make sure actual content is above the overlay */
+      .slide-content > * {
+        position: relative;
+        z-index: 2;
+      }
+
+      .slide-header h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.6rem;
+        font-weight: 700;
+        margin-top: 10px;
+        color: var(--text-bright);
+        text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+      }
+      .slide-body {
+        padding: 2rem 3rem;
+        flex-grow: 1;
+        overflow-y: auto;
+      }
+      .slide-footer {
+        font-family: "Raleway", sans-serif;
+        padding: 1rem 2.5rem;
+        border-top: 1px solid var(--border-color);
+        font-size: 0.8rem;
+        color: var(--accent-gold);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .animate-on-scroll {
+        opacity: 0;
+      }
+      .stardust-char {
+        display: inline-block;
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+      }
+
+      #three-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+      }
+
+      .nav-buttons {
+        position: fixed;
+        top: 50%;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 2rem;
+        box-sizing: border-box;
+        transform: translateY(-50%);
+        z-index: 50;
+        pointer-events: none;
+      }
+      .nav-btn {
+        background: rgba(212, 175, 55, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--accent-gold);
+        color: var(--accent-gold);
+        width: 4rem;
+        height: 4rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        font-family: "Cormorant Garamond", serif;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        pointer-events: all;
+        outline: none;
+      }
+      .nav-btn:hover,
+      .nav-btn.active {
+        background-color: var(--accent-gold);
+        color: var(--bg-dark);
+        border-color: var(--accent-gold);
+        box-shadow: 0 0 20px var(--accent-gold);
+      }
+      .nav-btn:focus {
+        outline: 2px solid var(--accent-gold);
+        outline-offset: 2px;
+      }
+
+      .data-card {
+        background: rgba(12, 15, 26, 0.7);
+        border: 1px solid var(--border-color);
+        padding: 2rem;
+        border-radius: 1rem;
+      }
+
+      .icon {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 1rem;
+        filter: drop-shadow(0 0 10px var(--accent-teal));
+      }
+
+      .bullet-list li {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        text-shadow: 0 0 3px rgba(224, 230, 240, 0.3);
+      }
+      .bullet-list li::before {
+        content: "✧";
+        color: var(--accent-gold);
+        margin-right: 3rem;
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+        text-shadow: 0 0 8px var(--accent-gold);
+      }
+      .holographic-image {
+        border-radius: 1.5rem;
+        overflow: hidden;
+      }
+
+      .counter {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--accent-teal);
+        text-shadow: 0 0 8px var(--accent-teal);
+      }
+
+      .styled-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .styled-table th,
+      .styled-table td {
+        padding: 1rem 1.5rem;
+        border: 1px solid var(--border-color);
+        text-align: left;
+      }
+      .styled-table thead {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 700;
+        font-size: 1.2rem;
+        background-color: rgba(212, 175, 55, 0.1);
+      }
+
+      .platform-chart .bar-bg {
+        background-color: rgba(212, 175, 55, 0.1);
+        border-radius: 4px;
+        margin-bottom: 0.5rem;
+      }
+      .platform-chart .bar {
+        background: linear-gradient(
+          90deg,
+          var(--accent-teal),
+          var(--accent-gold)
+        );
+        height: 1.5rem;
+        border-radius: 4px;
+        width: 0;
+      }
+      .slide1-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(12, 15, 26, 0.75); /* semi-transparent dark */
+        z-index: 1;
+        pointer-events: none;
+      }
+      #slide1 .text-center {
+        z-index: 2;
+        position: relative;
+      }
+      .bullet-list {
+        list-style: none;
+        padding-left: 0;
+      }
+      .bullet-list li {
+        position: relative;
+        padding-left: 1.75rem;
+        margin-bottom: 0.75rem;
+        text-align: left;
+      }
+      .bullet-list li::before {
+        content: "✧";
+        position: absolute;
+        left: 0;
+        top: 0.1em;
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+        color: var(--accent-gold);
+        text-shadow: 0 0 8px var(--accent-gold);
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="star-background"></canvas>
+
+    <main id="presentation-container">
+      <!-- ALL 20 SLIDES WILL BE PLACED HERE -->
+
+      <!-- Slide 1: Title -->
+      <section class="slide" id="slide1" style="position: relative">
+        <div id="three-canvas"></div>
+        <!-- Overlay for better text visibility -->
+        <div class="slide1-overlay"></div>
+        <div class="text-center relative z-10">
+          <img
+            src="https://niu.edu.in/wp-content/uploads/2024/06/Asset-1-2.svg"
+            alt="NIU Logo"
+            class="h-24 mx-auto mb-8 animate-on-scroll golden-glow"
+            onerror="this.style.display='none'"
+          />
+          <style>
+            .golden-glow {
+              box-shadow: 0 0 40px 10px #d4af37, 0 0 0 4px #d4af37;
+              filter: drop-shadow(0 0 16px #d4af37);
+              border-radius: 1rem;
+              padding: 7px;
+            }
+          </style>
+          <h1
+            class="text-6xl md:text-8xl font-bold mb-4 tracking-tight animate-on-scroll"
+            style="font-family: 'Cormorant Garamond', serif"
+          >
+            Use of Digital Media Platforms in Education
+          </h1>
+          <p class="text-2xl md:text-3xl text-gray-300 mb-10 animate-on-scroll">
+            A Study of Secondary Schools in the Noida Region
+          </p>
+          <div class="text-xl text-gray-400 animate-on-scroll">
+            <p>
+              <span class="font-semibold text-gray-200">Apoorva Agnihotri</span>
+            </p>
+            <style>
+              .golden-glow {
+                box-shadow: 0 0 10px 10px #d4af37, 0 0 0 2px #d4af37;
+                filter: drop-shadow(0 0 10px #d4af37);
+                border-radius: 1rem;
+                padding: 7px;
+              }
+            </style>
+            <p class="mt-4 font-semibold text-gray-200">
+              Noida International University
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: Introduction – The Digital Shift -->
+      <section class="slide" id="slide2">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Introduction: The Digital Shift</h2>
+          </div>
+          <div class="slide-body grid grid-cols-5 gap-8 items-center">
+            <div class="col-span-3">
+              <ul class="bullet-list">
+                <li class="animate-on-scroll">
+                  COVID-19 acted as a catalyst, forcing secondary schools to
+                  adopt digital media platforms almost overnight.
+                </li>
+                <li class="animate-on-scroll">
+                  Initial “Emergency Remote Learning” setups evolved into more
+                  structured Online Education models.
+                </li>
+                <li class="animate-on-scroll">
+                  Noida’s schools offer a microcosm for studying challenges
+                  (connectivity, device access) and innovations (interactive
+                  tools, LMS integrations).
+                </li>
+              </ul>
+            </div>
+            <div class="col-span-2 data-card animate-on-scroll">
+              <h3
+                class="text-2xl mb-4"
+                style="
+                  font-family: 'Cormorant Garamond', serif;
+                  color: var(--accent-gold);
+                "
+              >
+                Key Terms
+              </h3>
+              <p class="mb-2">
+                <strong>OEP:</strong> Online Education Platform
+              </p>
+              <p class="mb-2">
+                <strong>LMS:</strong> Learning Management System
+              </p>
+              <p class="mb-2">
+                <strong>Synchronous:</strong> Real-time learning
+              </p>
+              <p><strong>Asynchronous:</strong> Self-paced learning</p>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span>
+            <span class="font-bold">Slide 2 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Introduction – Significance & Rationale -->
+      <section class="slide" id="slide3">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">
+              Introduction: Significance & Rationale
+            </h2>
+          </div>
+          <div class="slide-body grid grid-cols-5 gap-8 items-center">
+            <div class="col-span-2">
+              <ul class="bullet-list">
+                <li class="animate-on-scroll">
+                  <strong>Academic Gap:</strong> Few India-centric studies on
+                  secondary-school digital media adoption exist pre-2020.
+                </li>
+                <li class="animate-on-scroll">
+                  <strong>Practical Need:</strong> Administrators require
+                  data-driven insights to choose and optimize platforms
+                  post-pandemic.
+                </li>
+                <li class="animate-on-scroll">
+                  <strong>Pedagogical Impact:</strong> Understanding how
+                  platform features (live sessions, forums, assessments) affect
+                  teaching efficacy.
+                </li>
+                <li class="animate-on-scroll">
+                  <strong>Equity Concerns:</strong> Examining device and
+                  bandwidth disparities among urban learners in Noida.
+                </li>
+              </ul>
+            </div>
+            <div class="col-span-3 data-card animate-on-scroll">
+              <h3
+                class="text-2xl mb-4"
+                style="
+                  font-family: 'Cormorant Garamond', serif;
+                  color: var(--accent-gold);
+                "
+              >
+                Study Aims
+              </h3>
+              <ul class="bullet-list">
+                <li>
+                  Map current OEP/LMS usage across Noida’s secondary schools.
+                </li>
+                <li>
+                  Assess stakeholder (student & teacher) comfort, satisfaction,
+                  and effectiveness perceptions.
+                </li>
+                <li>
+                  Identify barriers to smooth migration and ongoing challenges.
+                </li>
+                <li>
+                  Recommend best practices for sustainable blended learning
+                  models.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span>
+            <span class="font-bold">Slide 3 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Review of Literature -->
+      <section class="slide" id="slide3">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Review of Literature</h2>
+          </div>
+          <div class="slide-body">
+            <ul class="bullet-list">
+              <li class="animate-on-scroll">
+                <strong>Total Sources Reviewed:</strong> 74
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Peer-Reviewed Journal Articles:</strong> 28
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Books &amp; Book Chapters:</strong> 32
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Websites &amp; Online Reports:</strong> 14
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Publication Span:</strong> 1967 – 2022
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Geographic Focus:</strong> Global (45), India-specific
+                (8), South Asia (4), Other Asia (3)
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Key Themes:</strong> Definitions of digital media; LMS
+                &amp; OEP types; Remote learning structures; COVID-19 impact on
+                schools
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Gap Identified:</strong> Only 6 prior studies on
+                secondary-school digital platforms in India
+              </li>
+            </ul>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span>
+            <span class="font-bold">Slide 4 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Problem Statement -->
+      <section class="slide" id="slide3">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Problem Statement</h2>
+          </div>
+          <div
+            class="slide-body flex flex-col items-center justify-center text-center"
+          >
+            <img
+              src="https://img.icons8.com/?size=100&id=HLy3Un7oTC88&format=png&color=000000"
+              alt="Idea Icon"
+              style="width: 200px; height: 200px; margin-bottom: 1.5rem"
+            />
+            <p
+              class="text-2xl max-w-4xl leading-relaxed animate-on-scroll"
+              style="font-family: 'Cormorant Garamond', serif"
+            >
+              To analyze the "Application of Digital Media Platforms in the
+              Secondary Schools of NOIDA: Opportunities and Challenges,"
+              focusing on the technological and pedagogical shifts forced by the
+              COVID-19 pandemic.
+            </p>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span
+            ><span class="font-bold">Slide 5 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Research Directives: Objectives -->
+      <section class="slide" id="slide4">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Research Directives: Objectives</h2>
+          </div>
+          <div class="slide-body grid grid-cols-2 gap-12 items-center">
+            <div
+              class="holographic-image w-full h-96 animate-on-scroll"
+              style="
+                background-image: url('img1.png');
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+              "
+            ></div>
+            <ul class="bullet-list">
+              <li class="animate-on-scroll">
+                <strong>Identify</strong> the platforms being used.
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Assess</strong> the impact of user technical skills.
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Evaluate</strong> attitudes of students and teachers.
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Examine</strong> the platform migration process.
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Determine</strong> the overall effectiveness for
+                learning.
+              </li>
+            </ul>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span
+            ><span class="font-bold">Slide 6 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Research Directives: Hypotheses -->
+      <section class="slide" id="slide5">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Research Directives: Hypotheses</h2>
+          </div>
+          <div
+            class="slide-body grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center"
+          >
+            <div class="data-card animate-on-scroll">
+              <img
+                src="https://img.icons8.com/fluency/96/collaboration.png"
+                class="icon mx-auto"
+                alt="Collaboration"
+              />
+              <h3 class="text-xl font-bold mb-2 text-teal-400">
+                Adoption & Proficiency
+              </h3>
+              <p>
+                A wide variety of platforms are used, and users are proficient
+                with them.
+              </p>
+            </div>
+            <div class="data-card animate-on-scroll">
+              <img
+                src="https://img.icons8.com/fluency/96/approval.png"
+                class="icon mx-auto"
+                alt="Approval"
+              />
+              <h3 class="text-xl font-bold mb-2 text-teal-400">
+                Acceptance & Migration
+              </h3>
+              <p>
+                The platforms have been widely accepted, and the migration was a
+                smooth process.
+              </p>
+            </div>
+            <div class="data-card animate-on-scroll">
+              <img
+                src="https://img.icons8.com/?size=100&id=Cv8ZcOy2Ta1F&format=png&color=000000"
+                class="icon mx-auto"
+                alt="Effectiveness"
+              />
+              <h3 class="text-xl font-bold mb-2 text-teal-400">
+                Effectiveness
+              </h3>
+              <p>
+                The platforms have proven to be effective and valuable tools for
+                education.
+              </p>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span
+            ><span class="font-bold">Slide 7 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Methodology: Design & Sampling -->
+      <section class="slide" id="slide6">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Methodology: Design</h2>
+          </div>
+          <div
+            class="slide-body grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center"
+          >
+            <div class="data-card animate-on-scroll">
+              <img
+                src="https://img.icons8.com/fluency/96/questions.png"
+                class="icon mx-auto"
+                alt="Survey Icon"
+              />
+              <h3 class="text-xl font-bold mb-2 text-teal-400">
+                Survey Questionnaires
+              </h3>
+              <p>
+                Two separate, detailed surveys were created via Google Forms for
+                students and teachers.
+              </p>
+            </div>
+            <div class="data-card animate-on-scroll">
+              <img
+                src="https://img.icons8.com/fluency/96/design.png"
+                class="icon mx-auto"
+                alt="Design Icon"
+              />
+              <h3 class="text-xl font-bold mb-2 text-teal-400">
+                Qualitative & Exploratory
+              </h3>
+              <p>
+                An approach designed to explore the nuances and complexities of
+                the digital transition.
+              </p>
+            </div>
+            <div class="data-card animate-on-scroll">
+              <img
+                src="https://img.icons8.com/fluency/96/elections.png"
+                class="icon mx-auto"
+                alt="Sampling Icon"
+              />
+              <h3 class="text-xl font-bold mb-2 text-teal-400">
+                Random Sampling
+              </h3>
+              <p>
+                Schools were randomly selected to ensure a representative sample
+                from the NOIDA region.
+              </p>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span
+            ><span class="font-bold">Slide 8 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: Methodology: Data & Analysis -->
+      <section class="slide" id="slide7">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Methodology: Data</h2>
+          </div>
+          <div class="slide-body grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="data-card animate-on-scroll">
+              <h3
+                class="text-3xl mb-4"
+                style="
+                  font-family: 'Cormorant Garamond', serif;
+                  color: var(--accent-gold);
+                "
+              >
+                Sample Size
+              </h3>
+              <ul class="bullet-list text-base">
+                <li>
+                  <strong>751 Students</strong> from 8 secondary schools
+                  provided a comprehensive learner perspective.
+                </li>
+                <li>
+                  <strong>107 Teachers</strong> from 11 secondary schools
+                  offered insights from an educator's standpoint.
+                </li>
+              </ul>
+            </div>
+            <div class="data-card animate-on-scroll">
+              <h3
+                class="text-3xl mb-4"
+                style="
+                  font-family: 'Cormorant Garamond', serif;
+                  color: var(--accent-gold);
+                "
+              >
+                Analysis Tools
+              </h3>
+              <ul class="bullet-list text-base">
+                <li>
+                  <strong>Microsoft Excel</strong> was utilized for initial data
+                  organization and tabulation.
+                </li>
+                <li>
+                  <strong>IBM SPSS (v.20)</strong> was employed for advanced
+                  statistical analysis, including ANOVA and Frequency
+                  Distribution.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span
+            ><span class="font-bold">Slide 9 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: Profile of Student Respondents -->
+      <section class="slide" id="slide8">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Profile: Student Respondents</h2>
+          </div>
+          <div
+            class="slide-body grid grid-cols-1 md:grid-cols-2 gap-8 h-full items-center"
+          >
+            <div class="data-card text-center animate-on-scroll">
+              <h3
+                class="text-3xl mb-4"
+                style="
+                  font-family: 'Cormorant Garamond', serif;
+                  color: var(--accent-gold);
+                "
+              >
+                Demographics
+              </h3>
+              <p class="text-xl">55.4% Male | 44.6% Female</p>
+              <p class="text-lg mt-2">
+                A balanced distribution across grades VI through X.
+              </p>
+            </div>
+            <div class="data-card text-center animate-on-scroll">
+              <h3
+                class="text-3xl mb-4"
+                style="
+                  font-family: 'Cormorant Garamond', serif;
+                  color: var(--accent-gold);
+                "
+              >
+                Digital Access
+              </h3>
+              <p class="text-xl font-semibold text-gray-300">
+                High-Speed Internet Access at Home
+              </p>
+              <p class="text-8xl my-2 mb-5 counter" data-target="99.3">0</p>
+              <p class="text-lg text-gray-400">
+                This near-universal access was a critical factor for the success
+                of remote learning.
+              </p>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span
+            ><span class="font-bold">Slide 10 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 9: Profile of Teacher Respondents -->
+      <section class="slide" id="slide9">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Profile: Teacher Respondents</h2>
+          </div>
+          <div
+            class="slide-body grid grid-cols-1 md:grid-cols-2 gap-8 h-full items-center"
+          >
+            <div class="data-card text-center animate-on-scroll">
+              <h3
+                class="text-3xl mb-4"
+                style="
+                  font-family: 'Cormorant Garamond', serif;
+                  color: var(--accent-gold);
+                "
+              >
+                Experience & Qualification
+              </h3>
+              <p class="text-2xl">Largest age group: 41-45 years (33.6%)</p>
+              <p class="text-lg mt-2">
+                A highly qualified cohort, with a majority holding M.Ed degrees.
+              </p>
+            </div>
+            <div class="data-card text-center animate-on-scroll">
+              <h3
+                class="text-3xl mb-4"
+                style="
+                  font-family: 'Cormorant Garamond', serif;
+                  color: var(--accent-gold);
+                "
+              >
+                Digital Preparedness
+              </h3>
+              <p class="text-xl font-semibold text-gray-300">
+                Received Official Platform Training
+              </p>
+              <p class="text-8xl my-2 mb-5 counter" data-target="97.2">0</p>
+              <p class="text-lg text-gray-400">
+                This high level of training was essential for a smooth and
+                effective transition.
+              </p>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span
+            ><span class="font-bold">Slide 11 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 10: Key Finding: The Migration Experience -->
+      <section class="slide" id="slide10">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Finding: The Migration Experience</h2>
+          </div>
+          <div class="slide-body flex flex-col justify-center">
+            <p
+              class="text-center mb-10 text-2xl text-gray-300 animate-on-scroll"
+              style="font-family: 'Cormorant Garamond', serif"
+            >
+              The transition to digital platforms was largely seen as a positive
+              and seamless process.
+            </p>
+            <div class="grid grid-cols-2 gap-8">
+              <div class="text-center animate-on-scroll data-card">
+                <p class="text-2xl font-semibold mb-4 text-gray-300">
+                  Students
+                </p>
+                <p class="text-7xl counter" data-target="81.2">0</p>
+                <p class="text-xl mt-2">
+                  found the process "Smooth" or "Very Smooth".
+                </p>
+              </div>
+              <div class="text-center animate-on-scroll data-card">
+                <p class="text-2xl font-semibold mb-4 text-gray-300">
+                  Teachers
+                </p>
+                <p class="text-7xl counter" data-target="71.0">0</p>
+                <p class="text-xl mt-2">
+                  "Agreed" or "Strongly Agreed" the process was smooth.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span
+            ><span class="font-bold">Slide 12 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 11: Finding: Comfort Levels -->
+      <section class="slide" id="slide11">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Finding: User Comfort Levels</h2>
+          </div>
+          <div class="slide-body flex flex-col justify-center">
+            <p
+              class="text-center mb-10 text-2xl text-gray-300 animate-on-scroll"
+              style="font-family: 'Cormorant Garamond', serif"
+            >
+              An overwhelming majority of users quickly adapted and felt
+              comfortable with the new tools.
+            </p>
+            <div class="grid grid-cols-2 gap-8">
+              <div class="text-center animate-on-scroll data-card">
+                <p class="text-2xl font-semibold mb-4 text-gray-300">
+                  Students
+                </p>
+                <p class="text-7xl counter" data-target="99.1">0</p>
+                <p class="text-xl mt-2">
+                  felt "Comfortable" or "Highly Comfortable".
+                </p>
+              </div>
+              <div class="text-center animate-on-scroll data-card">
+                <p class="text-2xl font-semibold mb-4 text-gray-300">
+                  Teachers
+                </p>
+                <p class="text-7xl counter" data-target="93.5">0</p>
+                <p class="text-xl mt-2">
+                  felt "Comfortable" or "Highly Comfortable".
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span
+            ><span class="font-bold">Slide 13 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 12: Finding: Perceived Effectiveness -->
+      <section class="slide" id="slide12">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Finding: Perceived Effectiveness</h2>
+          </div>
+          <div class="slide-body flex flex-col justify-center">
+            <p
+              class="text-center mb-10 text-2xl text-gray-300 animate-on-scroll"
+              style="font-family: 'Cormorant Garamond', serif"
+            >
+              Both groups rated the platforms highly for their ability to
+              facilitate teaching and learning.
+            </p>
+            <div class="grid grid-cols-2 gap-8">
+              <div class="text-center animate-on-scroll data-card">
+                <p class="text-2xl font-semibold mb-4 text-gray-300">
+                  Students
+                </p>
+                <p class="text-7xl counter" data-target="91.0">0</p>
+                <p class="text-xl mt-2">
+                  rated platforms as "Effective" or "Very Effective".
+                </p>
+              </div>
+              <div class="text-center animate-on-scroll data-card">
+                <p class="text-2xl font-semibold mb-4 text-gray-300">
+                  Teachers
+                </p>
+                <p class="text-7xl counter" data-target="83.2">0</p>
+                <p class="text-xl mt-2">
+                  rated platforms as "Effective" or "Very Effective".
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span
+            ><span class="font-bold">Slide 14 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 13: Finding: Overall Satisfaction -->
+      <section class="slide" id="slide13">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Finding: Overall Satisfaction</h2>
+          </div>
+          <div class="slide-body flex flex-col justify-center">
+            <p
+              class="text-center mb-10 text-2xl text-gray-300 animate-on-scroll"
+              style="font-family: 'Cormorant Garamond', serif"
+            >
+              Satisfaction levels were exceptionally high and almost identical
+              between students and teachers.
+            </p>
+            <div class="grid grid-cols-2 gap-8">
+              <div class="text-center animate-on-scroll data-card">
+                <p class="text-2xl font-semibold mb-4 text-gray-300">
+                  Students
+                </p>
+                <p class="text-7xl counter" data-target="97.8">0</p>
+                <p class="text-xl mt-2">
+                  were "Satisfied" or "Very Satisfied".
+                </p>
+              </div>
+              <div class="text-center animate-on-scroll data-card">
+                <p class="text-2xl font-semibold mb-4 text-gray-300">
+                  Teachers
+                </p>
+                <p class="text-7xl counter" data-target="97.2">0</p>
+                <p class="text-xl mt-2">
+                  were "Satisfied" or "Very Satisfied".
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span
+            ><span class="font-bold">Slide 15 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 14: Finding: Preferred Platforms -->
+      <section class="slide" id="slide14">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Finding: Preferred Platforms</h2>
+          </div>
+          <div
+            class="slide-body grid grid-cols-1 md:grid-cols-2 gap-8 items-start"
+          >
+            <div class="data-card animate-on-scroll platform-chart">
+              <h3
+                class="text-3xl text-center mb-6"
+                style="
+                  font-family: 'Cormorant Garamond', serif;
+                  color: var(--accent-gold);
+                "
+              >
+                Student Choices
+              </h3>
+              <div>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold">Zoom</span><span>33.2%</span>
+                </div>
+                <div class="bar-bg">
+                  <div class="bar" data-width="33.2"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold">MS Teams</span><span>32.2%</span>
+                </div>
+                <div class="bar-bg">
+                  <div class="bar" data-width="32.2"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold">Google Classroom</span
+                  ><span>19.7%</span>
+                </div>
+                <div class="bar-bg">
+                  <div class="bar" data-width="19.7"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold">Moodle</span><span>14.8%</span>
+                </div>
+                <div class="bar-bg">
+                  <div class="bar" data-width="14.8"></div>
+                </div>
+              </div>
+            </div>
+            <div class="data-card animate-on-scroll platform-chart">
+              <h3
+                class="text-3xl text-center mb-6"
+                style="
+                  font-family: 'Cormorant Garamond', serif;
+                  color: var(--accent-gold);
+                "
+              >
+                Teacher Choices
+              </h3>
+              <div>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold">MS Teams</span><span>51.4%</span>
+                </div>
+                <div class="bar-bg">
+                  <div class="bar" data-width="51.4"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold">Skooler</span><span>16.8%</span>
+                </div>
+                <div class="bar-bg">
+                  <div class="bar" data-width="16.8"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold">Google Classroom</span
+                  ><span>13.0%</span>
+                </div>
+                <div class="bar-bg">
+                  <div class="bar" data-width="13.0"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between items-center">
+                  <span class="font-bold">Moodle</span><span>12.1%</span>
+                </div>
+                <div class="bar-bg">
+                  <div class="bar" data-width="12.1"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span
+            ><span class="font-bold">Slide 16 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 15: Hypothesis Verdict -->
+      <section class="slide" id="slide15">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Hypothesis Verdict</h2>
+          </div>
+          <div class="slide-body flex items-center">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th>Hypothesis Statement</th>
+                  <th class="text-center">Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="animate-on-scroll">
+                  <td>A wide variety of platforms are in use.</td>
+                  <td class="text-center text-teal-400 font-bold">SUPPORTED</td>
+                </tr>
+                <tr class="animate-on-scroll">
+                  <td>Users are well-versed and proficient.</td>
+                  <td class="text-center text-teal-400 font-bold">SUPPORTED</td>
+                </tr>
+                <tr class="animate-on-scroll">
+                  <td>Platforms have received wide acceptance.</td>
+                  <td class="text-center text-teal-400 font-bold">SUPPORTED</td>
+                </tr>
+                <tr class="animate-on-scroll">
+                  <td>The migration process was hassle-free.</td>
+                  <td class="text-center text-yellow-400 font-bold">
+                    LARGELY SUPPORTED
+                  </td>
+                </tr>
+                <tr class="animate-on-scroll">
+                  <td>Platforms are effective learning tools.</td>
+                  <td class="text-center text-teal-400 font-bold">SUPPORTED</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span
+            ><span class="font-bold">Slide 17 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 16: Conclusion -->
+      <section class="slide" id="slide16">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">
+              Conclusion: A Successful Transition
+            </h2>
+          </div>
+          <div class="slide-body">
+            <ul class="bullet-list">
+              <li class="animate-on-scroll">
+                The forced migration to online platforms during the pandemic was
+                a resounding success across secondary schools in the NOIDA
+                region.
+              </li>
+              <li class="animate-on-scroll">
+                High levels of teacher preparedness (97.2% trained) were a
+                cornerstone of this success, enabling effective instruction from
+                the outset.
+              </li>
+              <li class="animate-on-scroll">
+                User sentiment was exceptionally positive regarding comfort,
+                satisfaction, and effectiveness, indicating the platforms met
+                the core needs of both educators and learners.
+              </li>
+              <li class="animate-on-scroll">
+                The smooth transition highlights the remarkable adaptability and
+                resilience of the entire academic community in the face of
+                unprecedented change.
+              </li>
+            </ul>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span
+            ><span class="font-bold">Slide 18 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 17: Limitations of the Study -->
+      <section class="slide" id="slide17">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Limitations of the Study</h2>
+          </div>
+          <div class="slide-body">
+            <ul class="bullet-list">
+              <li class="animate-on-scroll">
+                <strong>Geographic & Sample Scope:</strong> The study was
+                restricted to a limited number of schools within the NOIDA
+                region, which may not represent the entire country.
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Demographic Skew:</strong> The data sample was slightly
+                tilted in favor of male students and female teachers, which
+                could influence certain perspectives.
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Methodological Focus:</strong> The research relied
+                solely on Survey Questionnaires, capturing self-reported data
+                rather than direct observation.
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Question Format:</strong> The use of mostly closed-ended
+                questions may have limited the depth and nuance of qualitative
+                insights.
+              </li>
+            </ul>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span
+            ><span class="font-bold">Slide 19 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 18: Future Directions & Suggestions -->
+      <section class="slide" id="slide18">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Future Directions</h2>
+          </div>
+          <div class="slide-body grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="data-card animate-on-scroll">
+              <h3
+                class="text-3xl mb-4"
+                style="
+                  font-family: 'Cormorant Garamond', serif;
+                  color: var(--accent-gold);
+                "
+              >
+                Expanding Research
+              </h3>
+              <ul class="bullet-list text-base">
+                <li>
+                  <strong>Longitudinal Analysis:</strong> Track the evolution of
+                  platform use in a post-pandemic, hybrid learning model.
+                </li>
+                <li>
+                  <strong>Broader Scope:</strong> Expand the research to other
+                  regions in India for a comprehensive national picture.
+                </li>
+              </ul>
+            </div>
+            <div class="data-card animate-on-scroll">
+              <h3
+                class="text-3xl mb-4"
+                style="
+                  font-family: 'Cormorant Garamond', serif;
+                  color: var(--accent-gold);
+                "
+              >
+                Deepening Insights
+              </h3>
+              <ul class="bullet-list text-base">
+                <li>
+                  <strong>Pedagogical Studies:</strong> Analyze the specific
+                  impact of platform features on student learning outcomes.
+                </li>
+                <li>
+                  <strong>Qualitative Deep Dive:</strong> Incorporate interviews
+                  and focus groups to gain richer, more nuanced user experience
+                  stories.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span
+            ><span class="font-bold">Slide 20 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 19: Sources Included in the Study -->
+      <section class="slide" id="slide19">
+        <div class="slide-content">
+          <div class="slide-header">
+            <h2 class="animate-on-scroll">Sources Included in the Study</h2>
+          </div>
+          <div class="slide-body grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Counts -->
+            <ul class="bullet-list">
+              <li class="animate-on-scroll">
+                <strong>Total Sources Reviewed:</strong> 74
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Peer-Reviewed Journal Articles:</strong> 28
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Books &amp; Book Chapters:</strong> 32
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Websites &amp; Online Reports:</strong> 14
+              </li>
+            </ul>
+            <!-- Context & Themes -->
+            <ul class="bullet-list">
+              <li class="animate-on-scroll">
+                <strong>Publication Span:</strong> 1967 – 2022
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Geographic Focus:</strong>
+                Global (45), India-specific (8), South Asia (4), Other Asia (3)
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Key Themes Covered:</strong>
+                <ul>
+                  <li>Definitions &amp; frameworks for digital media</li>
+                  <li>Types of LMS &amp; Online Education Platforms</li>
+                  <li>Remote learning structures and best practices</li>
+                  <li>Impact of COVID-19 on secondary education</li>
+                </ul>
+              </li>
+              <li class="animate-on-scroll">
+                <strong>Identified Gap:</strong> Only 6 prior studies on
+                secondary-school digital platforms in India
+              </li>
+            </ul>
+          </div>
+          <div class="slide-footer">
+            <span>Apoorva Agnihotri | Thesis Presentation</span>
+            <span class="font-bold">Slide 21 / 20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 20: Thank You & Q&A -->
+      <section class="slide" id="slide20">
+        <div class="slide-content justify-center items-center text-center">
+          <h2
+            class="text-9xl font-bold animate-on-scroll mb-8"
+            style="font-family: 'Cormorant Garamond', serif"
+          >
+            Thank You
+          </h2>
+          <p class="text-4xl animate-on-scroll">Questions?</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="nav-buttons">
+      <button id="prevBtn" class="nav-btn" title="Previous Slide">&lt;</button>
+      <button id="nextBtn" class="nav-btn" title="Next Slide">&gt;</button>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const presentationContainer = document.getElementById(
+          "presentation-container"
+        );
+        let currentSlide = 0;
+        const slides = document.querySelectorAll(".slide");
+
+        function goToSlide(slideIndex) {
+          if (slideIndex < 0 || slideIndex >= slides.length) return;
+          currentSlide = slideIndex;
+          presentationContainer.style.transform = `translateX(-${
+            currentSlide * 100
+          }vw)`;
+
+          // Trigger animations on the new slide
+          const target = slides[currentSlide];
+          if (!target.classList.contains("activated")) {
+            target.classList.add("activated");
+
+            target.querySelectorAll(".animate-on-scroll").forEach((el) => {
+              anime({
+                targets: el,
+                translateY: [20, 0],
+                opacity: [0, 1],
+                filter: ["blur(8px)", "blur(0px)"],
+                duration: 500,
+                delay: anime.stagger(15),
+                easing: "easeOutQuint",
+              });
+            });
+
+            target.querySelectorAll(".counter").forEach((counter) => {
+              anime({
+                targets: counter,
+                innerHTML: [0, parseFloat(counter.dataset.target)],
+                easing: "easeOutExpo",
+                round: 10,
+                duration: 2000,
+                update: () => {
+                  counter.innerHTML =
+                    parseFloat(counter.innerHTML).toFixed(1) + "%";
+                },
+              });
+            });
+
+            target
+              .querySelectorAll(".platform-chart .bar")
+              .forEach((bar, index) => {
+                anime({
+                  targets: bar,
+                  width: [0, bar.dataset.width + "%"],
+                  duration: 1200,
+                  delay: 600 + index * 100,
+                  easing: "easeInOutExpo",
+                });
+              });
+          }
+          updateNavButtons();
+        }
+
+        function updateNavButtons() {
+          document.getElementById("prevBtn").disabled = currentSlide === 0;
+          document.getElementById("nextBtn").disabled =
+            currentSlide === slides.length - 1;
+        }
+
+        document
+          .getElementById("prevBtn")
+          .addEventListener("click", () => goToSlide(currentSlide - 1));
+        document
+          .getElementById("nextBtn")
+          .addEventListener("click", () => goToSlide(currentSlide + 1));
+
+        // Initial animation for the first slide
+        goToSlide(0);
+
+        // --- Keyboard Navigation ---
+        document.addEventListener("keydown", (event) => {
+          // Ignore keystrokes when focus is inside a text-input or textarea
+          const tag = document.activeElement.tagName.toLowerCase();
+          if (tag === "input" || tag === "textarea") return;
+
+          if (event.key === "ArrowRight") {
+            goToSlide(currentSlide + 1); // →  next slide
+          } else if (event.key === "ArrowLeft") {
+            goToSlide(currentSlide - 1); // ←  previous slide
+          }
+        });
+
+        // --- Starfield Background ---
+        const starCanvas = document.getElementById("star-background");
+        const starCtx = starCanvas.getContext("2d");
+        let stars = [];
+
+        function setupStars() {
+          starCanvas.width = window.innerWidth;
+          starCanvas.height = window.innerHeight;
+          stars = [];
+          for (let i = 0; i < 800; i++) {
+            stars.push({
+              x: Math.random() * starCanvas.width,
+              y: Math.random() * starCanvas.height,
+              radius: Math.random() * 1.5,
+              alpha: Math.random(),
+              vx: Math.random() * 0.1 - 0.05,
+              vy: Math.random() * 0.1 - 0.05,
+            });
+          }
+        }
+
+        let mouse = { x: null, y: null };
+        window.addEventListener("mousemove", function (event) {
+          mouse.x = event.x;
+          mouse.y = event.y;
+        });
+
+        function drawStars() {
+          starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+          stars.forEach((star) => {
+            star.x += star.vx;
+            star.y += star.vy;
+            if (mouse.x) {
+              let dx = mouse.x - star.x;
+              let dy = mouse.y - star.y;
+              let dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 100) {
+                star.x -= dx * 0.01;
+                star.y -= dy * 0.01;
+              }
+            }
+            if (star.x < 0 || star.x > starCanvas.width) star.vx = -star.vx;
+            if (star.y < 0 || star.y > starCanvas.height) star.vy = -star.vy;
+            starCtx.beginPath();
+            starCtx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+            starCtx.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
+            starCtx.fill();
+          });
+          requestAnimationFrame(drawStars);
+        }
+        setupStars();
+        drawStars();
+        window.addEventListener("resize", setupStars);
+
+        // --- Three.js Orrery ---
+        const threeContainer = document.getElementById("three-canvas");
+        if (threeContainer) {
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(
+            75,
+            threeContainer.clientWidth / threeContainer.clientHeight,
+            0.1,
+            1000
+          );
+          const renderer = new THREE.WebGLRenderer({
+            antialias: true,
+            alpha: true,
+          });
+          renderer.setSize(
+            threeContainer.clientWidth,
+            threeContainer.clientHeight
+          );
+          threeContainer.appendChild(renderer.domElement);
+          camera.position.z = 5;
+          const orrery = new THREE.Group();
+          const sunMaterial = new THREE.MeshStandardMaterial({
+            color: 0xd4af37,
+            emissive: 0xd4af37,
+            emissiveIntensity: 0.8,
+            metalness: 0.8,
+            roughness: 0.3,
+          });
+          const sun = new THREE.Mesh(
+            new THREE.SphereGeometry(0.5, 32, 32),
+            sunMaterial
+          );
+          orrery.add(sun);
+          const ringMaterial = new THREE.MeshBasicMaterial({
+            color: 0xd4af37,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0.3,
+          });
+          for (let i = 1; i < 4; i++) {
+            const ring = new THREE.Mesh(
+              new THREE.TorusGeometry(i * 1.2, 0.02, 16, 100),
+              ringMaterial
+            );
+            ring.rotation.x = Math.PI / 2;
+            ring.rotation.y = Math.random() * Math.PI;
+            orrery.add(ring);
+          }
+          scene.add(orrery);
+          const light = new THREE.PointLight(0xffffff, 1, 100);
+          light.position.set(0, 0, 10);
+          scene.add(light);
+          scene.add(new THREE.AmbientLight(0xffffff, 0.2));
+          let mouseX = 0,
+            mouseY = 0;
+          document.addEventListener("mousemove", (e) => {
+            mouseX = (e.clientX - window.innerWidth / 2) / 1000;
+            mouseY = (e.clientY - window.innerHeight / 2) / 1000;
+          });
+          function animate() {
+            requestAnimationFrame(animate);
+            orrery.rotation.y += 0.001;
+            camera.position.x += (mouseX - camera.position.x) * 0.05;
+            camera.position.y += (-mouseY - camera.position.y) * 0.05;
+            camera.lookAt(scene.position);
+            renderer.render(scene, camera);
+          }
+          animate();
+        }
+      });
+    </script>
+  </body>
+</html>
